@@ -32,7 +32,7 @@ function filteredGames(){
 
 function gameSection(){
   const games=filteredGames(),activeFilters=Number(gameView.low)+Number(gameView.ending)+Number(gameView.max!==null);
-  return `<section id="balance-games" class="balance-games" aria-label="游戏推荐"><div class="games-tabs" role="tablist" aria-label="游戏推荐类型">${[['popular','畅销必玩'],['deals','限时特惠']].map(([key,label])=>`<button type="button" role="tab" id="games-tab-${key}" aria-controls="game-list" aria-selected="${gameView.tab===key}" data-games="tab" data-value="${key}">${label}</button>`).join('')}</div><div class="games-toolbar"><div class="game-categories" role="group" aria-label="游戏分类">${GAME_CATEGORIES.map(label=>`<button type="button" aria-pressed="${gameView.category===label}" data-games="category" data-value="${label}">${label}</button>`).join('')}</div><div class="game-tools"><button type="button" class="game-sort ${gameView.sort!=='popular'?'is-active':''}" data-games="sort" aria-label="排序：${GAME_SORTS.find(([key])=>key===gameView.sort)[1]}">排序${gameIcon('down')}</button><button type="button" class="game-filter ${activeFilters?'is-active':''}" data-games="filter" aria-label="筛选游戏${activeFilters?'，已应用'+activeFilters+'项条件':''}">${gameIcon('filter')}${activeFilters?'<sup>'+activeFilters+'</sup>':''}</button></div></div>${activeFilters?`<div class="games-active-filters"><span>${[gameView.low?'只看史低':'',gameView.ending?'3天内结束':'',gameView.max!==null?'悠悠价 ≤ '+gameOriginal(gameView.max):''].filter(Boolean).join(' · ')}</span><button type="button" data-games="clear-filters">清除筛选</button></div>`:''}<div id="game-list" role="tabpanel" aria-labelledby="games-tab-${gameView.tab}"><span class="game-sr-only" role="status">共 ${games.length} 款游戏</span>${games.length?games.map(g=>`<button type="button" class="game-card" data-games="detail" data-id="${g.id}" aria-label="${gameEscape(g.name)}，Steam ${gameMoney(g.steam)}，悠悠预估花费 ${gameMoney(g.yoyo)}，节省 ${gameMoney(g.steam-g.yoyo)}"><span class="game-cover"><img src="assets/games/${g.image}.jpg" alt="${gameEscape(g.name)}" loading="lazy" width="320" height="153"></span><span class="game-card-info"><span class="game-title-row"><span class="game-title">${gameEscape(g.name)}</span>${g.low?`<span class="game-low">${g.low}</span>`:''}</span>${gamePrices(g)}</span></button>`).join(''):'<div class="games-empty"><strong>暂无符合条件的游戏</strong><p>试试其他分类，或清除筛选条件。</p><button type="button" data-games="reset">查看全部游戏</button></div>'}</div><p class="games-note">游戏与价格为演示数据，实际花费以生成方案时为准。</p></section>`;
+  return `<section id="balance-games" class="balance-games" aria-label="游戏推荐"><div class="games-tabs" role="tablist" aria-label="游戏推荐类型">${[['popular','畅销必玩'],['deals','限时特惠']].map(([key,label])=>`<button type="button" role="tab" id="games-tab-${key}" aria-controls="game-list" aria-selected="${gameView.tab===key}" data-games="tab" data-value="${key}">${label}</button>`).join('')}</div><div class="games-toolbar"><div class="game-categories" role="group" aria-label="游戏分类">${GAME_CATEGORIES.map(label=>`<button type="button" aria-pressed="${gameView.category===label}" data-games="category" data-value="${label}">${label}</button>`).join('')}</div><div class="game-tools"><button type="button" class="game-sort ${gameView.sort!=='popular'?'is-active':''}" data-games="sort" aria-label="排序：${GAME_SORTS.find(([key])=>key===gameView.sort)[1]}">排序${gameIcon('down')}</button><button type="button" class="game-filter ${activeFilters?'is-active':''}" data-games="filter" aria-label="筛选游戏${activeFilters?'，已应用'+activeFilters+'项条件':''}">${gameIcon('filter')}${activeFilters?'<sup>'+activeFilters+'</sup>':''}</button></div></div>${activeFilters?`<div class="games-active-filters"><span>${[gameView.low?'只看史低':'',gameView.ending?'3天内结束':'',gameView.max!==null?'悠悠价 ≤ '+gameOriginal(gameView.max):''].filter(Boolean).join(' · ')}</span><button type="button" data-games="clear-filters">清除筛选</button></div>`:''}<div id="game-list" role="tabpanel" aria-labelledby="games-tab-${gameView.tab}"><span class="game-sr-only" role="status">共 ${games.length} 款游戏</span>${games.length?games.map(g=>`<button type="button" class="game-card" data-games="plan" data-id="${g.id}" aria-label="${gameEscape(g.name)}，Steam ${gameMoney(g.steam)}，悠悠预估花费 ${gameMoney(g.yoyo)}，节省 ${gameMoney(g.steam-g.yoyo)}"><span class="game-cover"><img src="assets/games/${g.image}.jpg" alt="${gameEscape(g.name)}" loading="lazy" width="320" height="153"></span><span class="game-card-info"><span class="game-title-row"><span class="game-title">${gameEscape(g.name)}</span>${g.low?`<span class="game-low">${g.low}</span>`:''}</span>${gamePrices(g)}</span></button>`).join(''):'<div class="games-empty"><strong>暂无符合条件的游戏</strong><p>试试其他分类，或清除筛选条件。</p><button type="button" data-games="reset">查看全部游戏</button></div>'}</div><p class="games-note">游戏与价格为演示数据，实际花费以生成方案时为准。</p></section>`;
 }
 
 function refreshGames(focusSelector){
@@ -53,8 +53,14 @@ function positionGameDialog(){
   modal.style.setProperty('--game-dialog-x',(phone.left+phone.width/2)+'px');
 }
 
-function gameDetails(g){
-  gameShow('游戏价格与省钱方案',`<div class="game-detail-cover"><img src="assets/games/${g.image}.jpg" alt="${gameEscape(g.name)}"></div><h3 class="game-detail-title">${gameEscape(g.name)}</h3><div class="game-detail-tags">${g.categories.map(c=>`<span>${c}</span>`).join('')}${g.low?`<span class="game-low">${g.low}</span>`:''}</div>${gamePrices(g)}<div class="game-detail-explanation"><b>先换余额，再去 Steam 买游戏</b><p>以 Steam 售价 ${gameMoney(g.steam)} 为目标，匹配饰品购买与出售方案。</p><p>列表花费为演示参考；具体饰品数量、花费及到账会按现有兑换流程重新计算。</p></div><button type="button" class="primary full game-plan-button" data-games="plan" data-id="${g.id}">按 ${gameMoney(g.steam)} 生成方案</button>`);
+let gameReturnPosition=null;
+function openGamePlan(g){
+  if(isOffline()){showToast('价格获取失败，请恢复行情后重试');return;}
+  inputAmount=g.steam/100;
+  const record=newRecord(inputAmount,quotePrice(),'G'+Date.now().toString(36).toUpperCase());
+  record.sourceGameId=g.id;record.sourceGameName=g.name;
+  gameReturnPosition={recordId:record.id,scrollTop:content.scrollTop,gameId:g.id};
+  db.records.unshift(record);save();openRecord(record.id);
 }
 
 function gameSortDialog(){
@@ -97,16 +103,8 @@ document.addEventListener('click',e=>{
   }
   else if(action==='clear-filters'){gameView.low=false;gameView.ending=false;gameView.max=null;refreshGames('[data-games="filter"]');}
   else if(action==='reset'){Object.assign(gameView,{tab:'popular',category:'全部',low:false,ending:false,max:null});refreshGames('#games-tab-popular');}
-  else if(action==='detail'){
-    const g=BALANCE_GAMES.find(g=>g.id===button.dataset.id);if(g)gameDetails(g);
-  }
   else if(action==='plan'){
-    const g=BALANCE_GAMES.find(g=>g.id===button.dataset.id);if(!g)return;
-    if(isOffline()){showToast('价格获取失败，请恢复行情后重试');return;}
-    inputAmount=g.steam/100;
-    const record=newRecord(inputAmount,quotePrice(),'G'+Date.now().toString(36).toUpperCase());
-    record.sourceGameId=g.id;record.sourceGameName=g.name;
-    db.records.unshift(record);save();openRecord(record.id);
+    const g=BALANCE_GAMES.find(g=>g.id===button.dataset.id);if(g)openGamePlan(g);
   }
 });
 document.addEventListener('keydown',e=>{
@@ -115,4 +113,14 @@ document.addEventListener('keydown',e=>{
 });
 modal.addEventListener('close',()=>modal.classList.remove('game-dialog'));
 window.addEventListener('resize',()=>{if(modal.open&&modal.classList.contains('game-dialog'))positionGameDialog();});
+const backBeforeGamePlan=document.getElementById('back').onclick;
+document.getElementById('back').onclick=()=>{
+  const position=page==='detail'&&current()?.id===gameReturnPosition?.recordId?gameReturnPosition:null;
+  backBeforeGamePlan();
+  if(position&&page==='home'){
+    content.scrollTop=position.scrollTop;
+    content.querySelector('[data-games="plan"][data-id="'+position.gameId+'"]')?.focus({preventScroll:true});
+    gameReturnPosition=null;
+  }
+};
 if(page==='home')home();
