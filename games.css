@@ -32,16 +32,22 @@
 .game-steam-row .game-platform img{opacity:.72}
 .game-price-strip{display:flex;align-items:center;justify-content:space-between;gap:6px;width:218px;max-width:calc(100% - 30px);height:26px;padding:0 7px;overflow:hidden;border-radius:4px;white-space:nowrap}
 .game-reference-strip{background:#f0f2f6;color:#788393}
-.game-reference-prices{display:flex;align-items:center;gap:9px;min-width:0}
+.game-reference-prices{display:flex;align-items:center;gap:4px;min-width:0}
+.game-reference-meta{display:flex;align-items:center;gap:4px;flex:none}
+.game-reference-meta del{color:#9aa3b0;font-size:var(--game-price-size);font-weight:400;text-decoration-thickness:1px}
 .game-reference-prices del{color:#9aa3b0;font-size:var(--game-price-size);font-weight:400;text-decoration-thickness:1px;line-height:26px}
 .game-reference-prices strong{color:#697688;font-size:var(--game-price-size);font-weight:500;line-height:26px}
 .game-discount{display:inline-flex;align-items:center;justify-content:center;padding:0 4px;min-height:18px;border-radius:3px;background:#e6eaf0;color:#748091;font-size:var(--game-price-size);font-weight:500;line-height:18px;flex:none}
 .game-original-badge{font-size:10px}
 .game-yoyo-strip{background:#edf3fc;color:#315f9a}
 .game-cost{display:flex;align-items:center;gap:4px;min-width:0}
-.game-cost-label{font-size:10px;font-weight:400;color:#6d84a3}
+.game-cost-label{width:40px;flex:none;font-size:10px;font-weight:400;color:#6d84a3}
 .game-cost strong{font-size:var(--game-price-size);font-weight:650;letter-spacing:0;color:#2e5e9d;line-height:26px}
-.game-saving{display:inline-flex;align-items:center;border-radius:3px;background:#dfeafa;color:#315f9a;padding:0 4px;font-size:var(--game-price-size);font-weight:600;line-height:19px;white-space:nowrap;flex:none}
+.game-reference-strip .game-cost strong{color:#697688;font-weight:500}
+.game-reference-strip .game-cost-label{color:#8b96a5}
+.game-saving{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;height:24px;border-radius:3px;background:#dfeafa;color:#315f9a;padding:0 4px;white-space:nowrap;flex:none}
+.game-saving-context{font-size:10px;font-weight:400;line-height:10px;color:#6887ae}
+.game-saving-value{font-size:var(--game-price-size);font-weight:600;line-height:14px}
 .games-note{font-size:10px;color:#969dab;line-height:1.8;margin:13px 0 0}
 .games-empty{text-align:center;padding:30px 10px;color:#7e8a9e;font-size:12px}
 .games-empty strong{font-size:14px;color:#4a596e}
@@ -68,4 +74,4 @@
 .game-plan-context{background:#edf3ff;border:1px solid #dde8ff;padding:12px;border-radius:5px;margin-bottom:20px}
 .game-plan-context span{display:block;font-size:10px;color:#8295b5;margin-bottom:5px}.game-plan-context strong{display:block;font-size:13px;line-height:1.6;color:#3b5e98}.game-plan-context small{display:block;font-size:10px;color:#8295b5;line-height:1.7;margin-top:4px}
 @media(min-width:410px) and (max-width:720px){.game-card{grid-template-columns:112px minmax(0,1fr);gap:12px}.game-title{font-size:14px}}
-@media(max-width:360px){.game-card{grid-template-columns:86px minmax(0,1fr);gap:8px}.game-prices{--game-price-size:12px}.game-platform{width:22px;height:22px}.game-platform img{width:21px;height:21px}.game-steam-row,.game-yoyo-row{gap:4px}.game-price-strip{max-width:calc(100% - 26px);gap:4px;padding:0 5px}.game-reference-prices{gap:6px}.game-cost{gap:3px}.game-cost-label{font-size:9px}.game-discount,.game-saving{padding:0 3px}.game-categories{gap:12px}.game-tools{gap:5px}}
+@media(max-width:360px){.game-card{grid-template-columns:86px minmax(0,1fr);gap:8px}.game-prices{--game-price-size:12px}.game-platform{width:22px;height:22px}.game-platform img{width:21px;height:21px}.game-steam-row,.game-yoyo-row{gap:4px}.game-price-strip{max-width:calc(100% - 26px);gap:4px;padding:0 5px}.game-reference-prices{gap:6px}.game-cost{gap:3px}.game-cost-label{width:36px;font-size:9px}.game-discount,.game-saving{padding:0 3px}.game-categories{gap:12px}.game-tools{gap:5px}}
