@@ -29,8 +29,11 @@
 .game-steam-logo{display:block;width:16px;height:16px;object-fit:contain;mix-blend-mode:multiply;flex:none}
 .game-current-price{font-size:var(--game-price-size);font-weight:650;line-height:20px;color:#42464c}
 .game-list-original{font-size:var(--game-price-size);font-weight:400;color:#97999e;text-decoration-thickness:1px;line-height:20px}
-.game-offer-tags{display:inline-flex;align-items:stretch;border-radius:2px;overflow:hidden;flex:none;white-space:nowrap}
-.game-discount{display:inline-flex;align-items:center;justify-content:center;background:#48546d;color:#fff;font-size:var(--game-price-size);font-weight:600;line-height:20px;padding:0 4px;white-space:nowrap}
+.game-steam-price-strip{display:inline-flex;align-items:stretch;border-radius:2px;overflow:hidden;flex:none;white-space:nowrap}
+.game-steam-price-values{display:flex;align-items:center;gap:7px;padding:0 6px;background:#182638}
+.game-steam-price-values .game-list-original{color:#8b96a3}
+.game-steam-price-values .game-current-price{color:#f8fafc}
+.game-discount{display:inline-flex;align-items:center;justify-content:center;background:#a4d638;color:#16230c;font-size:var(--game-price-size);font-weight:650;line-height:20px;padding:0 5px;white-space:nowrap}
 .game-low{display:inline-flex;align-items:center;color:#fff;background:#f06466;padding:0 4px;font-size:10px;font-weight:600;line-height:20px;white-space:nowrap}
 .game-yoyo-row{display:flex;align-items:baseline;gap:4px;min-width:0;color:#5478c5;line-height:20px;white-space:nowrap;font-size:12px}
 .game-yoyo-row strong{font-size:var(--game-price-size);font-weight:600;color:inherit;line-height:20px}

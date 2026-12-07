@@ -22,7 +22,7 @@ const gameIcon=(name)=>name==='filter'?'<svg viewBox="0 0 24 24" width="19" heig
 
 function gamePrices(g){
   const discount=gameDiscount(g),saved=g.steam-g.yoyo,price=n=>'¥ '+Number((n/100).toFixed(2));
-  return `<div class="game-prices"><div class="game-steam-row"><img class="game-steam-logo" src="assets/platforms/steam.jpg" width="16" height="16" alt="Steam"><strong class="game-current-price">${price(g.steam)}</strong>${discount?`<del class="game-list-original">${price(g.original)}</del><span class="game-offer-tags"><span class="game-discount">-${discount}%</span>${g.low?`<span class="game-low">${g.low}</span>`:''}</span>`:''}</div><div class="game-yoyo-row"><span>预估花费</span><strong>${price(g.yoyo)}</strong><span class="game-price-dot" aria-hidden="true">·</span><span>再省</span><strong>${price(saved)}</strong></div></div>`;
+  return `<div class="game-prices"><div class="game-steam-row"><img class="game-steam-logo" src="assets/platforms/steam.jpg" width="16" height="16" alt="Steam">${discount?`<span class="game-steam-price-strip"><span class="game-discount">-${discount}%</span><span class="game-steam-price-values"><del class="game-list-original">${price(g.original)}</del><strong class="game-current-price">${price(g.steam)}</strong></span></span>${g.low?`<span class="game-low">${g.low}</span>`:''}`:`<strong class="game-current-price">${price(g.steam)}</strong>`}</div><div class="game-yoyo-row"><span>预估花费</span><strong>${price(g.yoyo)}</strong><span class="game-price-dot" aria-hidden="true">·</span><span>再省</span><strong>${price(saved)}</strong></div></div>`;
 }
 
 function filteredGames(){
