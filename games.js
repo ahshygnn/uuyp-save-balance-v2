@@ -21,8 +21,8 @@ const gameOriginal=n=>'¥'+(n/100).toFixed(2).replace(/\.00$/,'');
 const gameIcon=(name)=>name==='filter'?'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4h18l-7 8v7l-4 2v-9L3 4Z"/></svg>':'<svg viewBox="0 0 16 16" width="12" height="12" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 function gamePrices(g){
-  const discount=gameDiscount(g);
-  return `<div class="game-prices"><div class="game-steam-row"><span class="game-platform">Steam</span><span class="game-price-strip">${discount?`<span class="game-discount">-${discount}%</span>`:''}<span class="game-steam-numbers">${discount?`<del>${gameOriginal(g.original)}</del>`:''}<strong>${gameMoney(g.steam)}</strong></span></span></div><div class="game-yoyo-row"><span class="game-platform">悠悠</span><strong class="game-yoyo-price">${gameMoney(g.yoyo)}</strong><span class="game-saving">${discount?'再省':'省'} ${gameMoney(g.steam-g.yoyo)}</span></div></div>`;
+  const discount=gameDiscount(g),saved=g.steam-g.yoyo;
+  return `<div class="game-prices"><div class="game-steam-row"><span class="game-platform">Steam</span><span class="game-price-strip"><span class="game-discount ${discount?'':'game-original-badge'}">${discount?'-'+discount+'%':'原价'}</span><span class="game-steam-numbers">${discount?`<del>${gameOriginal(g.original)}</del>`:''}<strong>${gameMoney(g.steam)}</strong></span></span></div><div class="game-yoyo-row"><span class="game-platform">悠悠</span><span class="game-price-strip"><span class="game-discount game-saving" title="较 Steam 现价节省 ${gameMoney(saved)}">省${gameMoney(saved)}</span><span class="game-steam-numbers"><del>${gameMoney(g.steam)}</del><strong>${gameMoney(g.yoyo)}</strong></span></span></div></div>`;
 }
 
 function filteredGames(){
