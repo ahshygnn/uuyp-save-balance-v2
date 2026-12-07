@@ -1,11 +1,11 @@
 /* Game discovery is scoped to the new module; existing exchange UI is retained. */
-.balance-games{margin-top:24px;color:#172332;--game-blue:#0754f9;--game-green:#a4d735;--game-dark:#19283c;--game-muted:#7f8b9e}
+.balance-games{margin-top:12px;color:#172332;--game-blue:#0754f9;--game-green:#a4d735;--game-dark:#19283c;--game-muted:#7f8b9e}
 .balance-games button,.game-dialog button{font-family:inherit;touch-action:manipulation}
-.games-tabs{display:flex;background:#f0f1f5;border-radius:3px;overflow:hidden;height:42px}
+.games-tabs{display:flex;background:#f0f1f5;border-radius:3px;overflow:hidden;height:34px}
 .games-tabs>button{flex:1;border:0;background:transparent;color:#8a8d99;font-size:15px;font-weight:500}
 .games-tabs>button[aria-selected="true"]{background:#39455c;color:white;font-weight:700}
-.games-toolbar{display:flex;gap:9px;align-items:center;min-height:55px;margin:3px 0 1px}
-.game-categories{flex:1;min-width:0;display:flex;align-items:center;gap:15px;overflow-x:auto;scrollbar-width:none;padding:11px 0;overscroll-behavior-x:contain}
+.games-toolbar{display:flex;gap:9px;align-items:center;min-height:44px;margin:2px 0 0}
+.game-categories{flex:1;min-width:0;display:flex;align-items:center;gap:15px;overflow-x:auto;scrollbar-width:none;padding:7px 0;overscroll-behavior-x:contain}
 .game-categories::-webkit-scrollbar{display:none}
 .game-categories button{white-space:nowrap;padding:4px 0;background:none;border:0;color:#7c8393;font-size:13px;flex:none}
 .game-categories button[aria-pressed="true"]{color:#182333;font-weight:750}
@@ -16,7 +16,7 @@
 .game-filter sup{position:absolute;right:-3px;top:0;background:var(--game-blue);color:#fff;border-radius:9px;min-width:12px;height:12px;font-size:9px;line-height:12px}
 .games-active-filters{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 0 9px;font-size:11px;color:#617da4}
 .games-active-filters button{flex:none;border:0;background:none;color:var(--game-blue);padding:3px 0;font-size:11px}
-.game-card{display:grid;grid-template-columns:100px minmax(0,1fr);gap:10px;align-items:center;width:100%;border:0;border-bottom:1px solid #e9edf4;background:transparent;padding:13px 0;text-align:left;color:inherit;cursor:pointer}
+.game-card{display:grid;grid-template-columns:100px minmax(0,1fr);gap:10px;align-items:center;width:100%;border:0;border-bottom:1px solid #e9edf4;background:transparent;padding:10px 0;text-align:left;color:inherit;cursor:pointer}
 .game-card:hover{background:#edf2ff7a}
 .game-card:active{background:#e8efff}
 .game-cover{display:block;overflow:hidden;border-radius:4px;aspect-ratio:320/153;background:#e6ebf2}
@@ -38,7 +38,7 @@
 .game-yoyo-row{display:flex;align-items:baseline;gap:4px;min-width:0;color:#5478c5;line-height:20px;white-space:nowrap;font-size:12px}
 .game-yoyo-row strong{font-size:var(--game-price-size);font-weight:600;color:inherit;line-height:20px}
 .game-price-dot{padding:0 1px;font-size:13px}
-.games-note{font-size:10px;color:#969dab;line-height:1.8;margin:13px 0 0}
+.games-note{font-size:10px;color:#969dab;line-height:1.8;margin:9px 0 0}
 .games-empty{text-align:center;padding:30px 10px;color:#7e8a9e;font-size:12px}
 .games-empty strong{font-size:14px;color:#4a596e}
 .games-empty p{line-height:1.8}.games-empty button{font-size:12px;background:#e8efff;color:var(--game-blue);border:0;border-radius:5px;padding:9px 14px}
