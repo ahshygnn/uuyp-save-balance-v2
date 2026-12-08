@@ -20,9 +20,13 @@ const gameMoney=n=>'¥'+(n/100).toFixed(2);
 const gameOriginal=n=>'¥'+(n/100).toFixed(2).replace(/\.00$/,'');
 const gameIcon=(name)=>name==='filter'?'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4h18l-7 8v7l-4 2v-9L3 4Z"/></svg>':'<svg viewBox="0 0 16 16" width="12" height="12" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
+function gameSteamPriceRow(g){
+  const discount=gameDiscount(g),price=n=>'¥ '+Number((n/100).toFixed(2));
+  return `<div class="game-steam-row"><img class="game-steam-logo" src="assets/platforms/steam.jpg" width="16" height="16" alt="Steam">${discount?`<span class="game-steam-price-strip"><span class="game-discount">-${discount}%</span><span class="game-steam-price-values"><del class="game-list-original">${price(g.original)}</del><strong class="game-current-price">${price(g.steam)}</strong></span></span>${g.low?`<span class="game-low">${g.low}</span>`:''}`:`<strong class="game-current-price">${price(g.steam)}</strong>`}</div>`;
+}
 function gamePrices(g){
-  const discount=gameDiscount(g),saved=g.steam-g.yoyo,price=n=>'¥ '+Number((n/100).toFixed(2));
-  return `<div class="game-prices"><div class="game-steam-row"><img class="game-steam-logo" src="assets/platforms/steam.jpg" width="16" height="16" alt="Steam">${discount?`<span class="game-steam-price-strip"><span class="game-discount">-${discount}%</span><span class="game-steam-price-values"><del class="game-list-original">${price(g.original)}</del><strong class="game-current-price">${price(g.steam)}</strong></span></span>${g.low?`<span class="game-low">${g.low}</span>`:''}`:`<strong class="game-current-price">${price(g.steam)}</strong>`}</div><div class="game-yoyo-row"><span class="game-extra-saving">再省 <strong>${price(saved)}</strong></span><span class="game-estimated-cost">预估花费 <strong>${price(g.yoyo)}</strong></span></div></div>`;
+  const saved=g.steam-g.yoyo,price=n=>'¥ '+Number((n/100).toFixed(2));
+  return `<div class="game-prices">${gameSteamPriceRow(g)}<div class="game-yoyo-row"><span class="game-extra-saving">再省 <strong>${price(saved)}</strong></span><span class="game-estimated-cost">预估花费 <strong>${price(g.yoyo)}</strong></span></div></div>`;
 }
 
 function filteredGames(){
@@ -81,8 +85,11 @@ home=function(){
 detail=function(){
   detailBeforeGames();
   const record=current();
-  if(record?.sourceGameName&&page==='detail'&&!record.cancelled){
-    content.insertAdjacentHTML('afterbegin',`<div class="game-plan-context"><span>游戏目标</span><strong>${gameEscape(record.sourceGameName)}</strong><small>按游戏 Steam 售价生成，饰品方案以当前报价为准</small></div>`);
+  const game=BALANCE_GAMES.find(g=>g.id===record?.sourceGameId);
+  const target=content.querySelector('.review-target');
+  if(game&&target&&page==='detail'&&!record.cancelled){
+    target.className='review-target game-target-display';
+    target.innerHTML=`<img class="game-target-cover" src="assets/games/${game.image}.jpg" alt="${gameEscape(game.name)}"><div class="game-target-info"><span class="game-target-name">${gameEscape(game.name)}</span>${gameSteamPriceRow(game)}</div>`;
   }
 };
 
