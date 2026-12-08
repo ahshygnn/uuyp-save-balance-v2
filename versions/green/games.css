@@ -37,6 +37,7 @@
 .game-low{display:inline-flex;align-items:center;color:#fff;background:#f06466;padding:0 4px;font-size:10px;font-weight:600;line-height:20px;white-space:nowrap}
 .game-yoyo-row{display:flex;align-items:baseline;gap:4px;min-width:0;color:#5478c5;line-height:20px;white-space:nowrap;font-size:12px}
 .game-yoyo-row strong{font-size:var(--game-price-size);font-weight:600;color:inherit;line-height:20px}
+.game-yoyo-row>strong{color:#e3ae5b}
 .game-extra-saving{display:inline-flex;align-items:baseline;gap:2px;margin-right:3px;padding:0 5px;background:#edf7f2;color:#6aa99c;border-radius:1px;line-height:20px;font-weight:500;flex:none}
 .games-note{font-size:10px;color:#969dab;line-height:1.8;margin:9px 0 0}
 .games-empty{text-align:center;padding:30px 10px;color:#7e8a9e;font-size:12px}
