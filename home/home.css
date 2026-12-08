@@ -12,3 +12,5 @@
 .hot-copy .price-suffix{text-decoration:none}
 
 .hot-copy>.balance-equation{gap:2px}.balance-equation>*{flex:none}.balance-equation img{width:12px;height:12px;object-fit:contain;mix-blend-mode:multiply}
+
+.balance-equation .balance-exchange-word{font-size:9px;font-weight:400;color:#929b9f}.hot-copy>.balance-equation>b.balance-received{color:#42464c}
