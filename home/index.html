@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <base href="../"><title>悠悠有品 · 首页省钱买余额入口</title>
-  <link rel="stylesheet" href="home/home.css?v=20261208">
-  <script defer src="home/home.js?v=20261208"></script>
+  <link rel="stylesheet" href="home/home.css?v=20261208-slot-layout">
+  <script defer src="home/home.js?v=20261208-slot-layout"></script>
 </head>
 <body>
 <div class="workspace">
@@ -17,20 +17,17 @@
     <div class="content" id="home-content">
       <div class="search-row"><label class="search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg><input id="market-search" placeholder="搜索饰品" aria-label="搜索饰品"></label><span class="filter" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h18l-7 9v9l-4-3v-6L3 3Z"/></svg></span></div>
       <section class="market-categories" aria-label="市场专区">
-        <a href="home/?category=knife#latest"><img src="assets/home/knife.jpg" alt="蝴蝶刀"><span>匕首市场</span></a>
-        <a href="home/?category=gloves#auctions"><img src="assets/home/gloves.jpg" alt="手套"><span>手套市场</span></a>
-        <a href="home/#auctions"><img src="assets/home/major.jpg" alt="新加坡 Major"><span>新加坡Major</span></a>
-        <a href="home/#latest"><img src="assets/home/reds.jpg" alt="红皮专区"><span>红皮专区</span></a>
+        <div class="market-tile"><img src="assets/home/knife.jpg" alt="蝴蝶刀"><span>匕首市场</span></div>
+        <div class="market-tile"><img src="assets/home/gloves.jpg" alt="手套"><span>手套市场</span></div>
+        <div class="market-tile"><img src="assets/home/major.jpg" alt="新加坡 Major"><span>新加坡Major</span></div>
+        <div class="market-tile"><img src="assets/home/reds.jpg" alt="红皮专区"><span>红皮专区</span></div>
       </section>
       <section class="promotions" aria-label="精选服务">
-        <a id="balance-ad" class="promo balance-promo" href="versions/green/" aria-label="省钱买余额，花小钱换大余额，去省钱">
+        <article id="balance-ad" class="promo" aria-label="省钱买余额广告">
           <h2>省钱买余额</h2>
-          <div class="promo-main">
-            <span class="balance-art"><img src="assets/platforms/balance.jpg" alt="省钱买余额"><span class="steam-mini"><img src="assets/platforms/steam.jpg" alt="Steam"></span></span>
-            <span class="balance-copy"><strong>花小钱<br>换大余额</strong><span>Steam 游戏省着买</span></span>
-          </div>
-          <div class="promo-foot"><span>买饰品 · Steam 出售</span><b>去省钱</b></div>
-        </a>
+          <div class="promo-main"><img class="hot-cover" src="assets/home/balance-entry.jpg" alt="省钱买余额"><span class="hot-copy"><strong>Steam 余额</strong><span><b>花小钱</b></span><em>换大余额</em></span></div>
+          <div class="promo-foot"><span>买饰品换余额</span><b>去省钱</b></div>
+        </article>
         <article class="promo hot-promo">
           <h2>火热推荐</h2>
           <div class="promo-main"><img class="hot-cover" src="assets/games/blade.jpg" alt="影之刃零"><span class="hot-copy"><strong>影之刃零</strong><span><b>¥241.2</b> <del>¥268</del></span><em>省¥26.8</em></span></div>
@@ -56,6 +53,6 @@
     </div>
     <div class="bottom-nav" aria-label="底部导航"><div class="active"><span>▰</span><b>悠悠</b></div><div><span>▣</span><b>库存</b></div><div><span>¥</span><b>出售</b></div><div><span>♥</span><b>求购</b></div><div><span>●</span><b>我的</b></div></div>
   </main>
-  <aside><p class="eyebrow">首页广告入口原型</p><h1>花小钱，换大余额</h1><p>把左侧服务卡位换成“省钱买余额”。<br>点击整张卡片进入换余额功能。</p><div class="variant-links"><a href="home/?version=green" data-version="green">关联绿色版</a><a href="home/?version=standard" data-version="standard">关联非绿色版</a></div><small>首页商品与价格沿用参考图，仅供原型展示。</small></aside>
+  <aside><p class="eyebrow">首页广告位替换稿</p><h1>省钱买余额</h1><p>沿用原广告位的底色、字体、字号和图文结构，仅替换图片与文案。</p><small>当前为单页展示稿，卡片不关联其他页面。</small></aside>
 </div>
 </body></html>
