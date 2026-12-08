@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <base href="../../"><title>悠悠有品 · 首页省钱换余额入口</title>
+  <link rel="stylesheet" href="home/starting-discount/home.css?v=20261208-starting-discount">
+  <script defer src="home/starting-discount/home.js?v=20261208-starting-discount"></script>
+</head>
+<body>
+<div class="workspace">
+  <main class="phone" aria-label="悠悠有品首页原型">
+    <div class="top-zone">
+      <div class="statusbar"><strong>11:06</strong><span>▮▮▮　◉　87 ▰</span></div>
+      <div class="game-nav"><span class="selected">CS2</span><span>GTA6 <small>PC玩</small></span><span>Steam游戏 <small>0元</small></span><span>TF</span><span class="game-more">⌄</span></div>
+    </div>
+    <div class="market-nav"><strong>买饰品</strong><span>租饰品</span><span>竞价</span><span>CS2租号</span><span>免费租</span></div>
+    <div class="content" id="home-content">
+      <div class="search-row"><label class="search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg><input id="market-search" placeholder="搜索饰品" aria-label="搜索饰品"></label><span class="filter" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h18l-7 9v9l-4-3v-6L3 3Z"/></svg></span></div>
+      <section class="market-categories" aria-label="市场专区">
+        <div class="market-tile"><img src="assets/home/knife.jpg" alt="蝴蝶刀"><span>匕首市场</span></div>
+        <div class="market-tile"><img src="assets/home/gloves.jpg" alt="手套"><span>手套市场</span></div>
+        <div class="market-tile"><img src="assets/home/major.jpg" alt="新加坡 Major"><span>新加坡Major</span></div>
+        <div class="market-tile"><img src="assets/home/reds.jpg" alt="红皮专区"><span>红皮专区</span></div>
+      </section>
+      <section class="promotions" aria-label="精选服务">
+        <article id="balance-ad" class="promo" aria-label="省钱换余额广告">
+          <h2>省钱换余额</h2>
+          <div class="promo-main"><span class="hot-cover balance-art"><img src="assets/home/balance-key-card.png" alt="Steam余额"></span><span class="hot-copy"><strong>Steam余额</strong><span><b>九折</b><del class="price-suffix">起</del></span><em>免冷却</em></span></div>
+          <div class="promo-foot"><span>超值挂刀·帮你算</span><b>去省钱</b></div>
+        </article>
+        <article class="promo hot-promo">
+          <h2>火热推荐</h2>
+          <div class="promo-main"><img class="hot-cover" src="assets/games/blade.jpg" alt="影之刃零"><span class="hot-copy"><strong>影之刃零</strong><span><b>¥241.2</b> <del>¥268</del></span><em>省¥26.8</em></span></div>
+          <div class="promo-foot"><span>租游戏 · 0元体验</span><b>立即下单</b></div>
+        </article>
+      </section>
+      <section class="auctions" id="auctions" aria-label="好物竞价">
+        <div class="section-heading"><h2>好物竞价</h2><span>挑选自己心仪的宝贝</span></div>
+        <div class="auction-grid">
+          <div><span class="auction-image"><img src="assets/home/auction-gloves.jpg" alt="运动手套"><small>25人出价</small></span><b>¥14200</b></div>
+          <div><span class="auction-image"><img src="assets/home/auction-ak.jpg" alt="AK-47"><small>6人出价</small></span><b>¥10300</b></div>
+          <div><span class="auction-image"><img src="assets/home/auction-red.jpg" alt="红色手套"><small>2人出价</small></span><b>¥25000</b></div>
+          <div><span class="auction-image"><img src="assets/home/auction-knife.jpg" alt="爪子刀"><small>16人出价</small></span><b>¥8850</b></div>
+        </div>
+      </section>
+      <section class="latest" id="latest" aria-label="最新上架">
+        <div class="section-heading"><h2>最新上架</h2><span>查看更多</span></div>
+        <div class="product-grid">
+          <article class="product" data-name="M4A4 变频器 崭新出厂"><span class="product-art"><img src="assets/home/m4.jpg" alt="M4A4 变频器"><small>崭新出厂</small><span>1000+在售</span></span><h3>M4A4 | 变频器 (崭新出厂)</h3><strong>¥7.79</strong></article>
+          <article class="product" data-name="AK-47 翔龙 略有磨损"><span class="product-art"><img src="assets/home/ak.jpg" alt="AK-47 翔龙"><small>略有磨损</small><span>729在售</span></span><h3>AK-47 | 翔龙 (略有磨损)</h3><strong>¥123.99</strong></article>
+        </div><p id="no-results" hidden>暂无匹配的展示商品</p>
+      </section>
+    </div>
+    <div class="bottom-nav" aria-label="底部导航"><div class="active"><span>▰</span><b>悠悠</b></div><div><span>▣</span><b>库存</b></div><div><span>¥</span><b>出售</b></div><div><span>♥</span><b>求购</b></div><div><span>●</span><b>我的</b></div></div>
+  </main>
+  <aside><p class="eyebrow">首页广告位替换稿</p><h1>省钱换余额</h1><p>沿用原广告位的底色、字体、字号和图文结构，仅替换图片与文案。</p><small>当前为单页展示稿，卡片不关联其他页面。</small></aside>
+</div>
+</body></html>
