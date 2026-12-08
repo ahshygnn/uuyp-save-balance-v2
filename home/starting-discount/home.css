@@ -10,3 +10,5 @@
 .balance-art{display:block;background:transparent;overflow:hidden}.balance-art>img{display:block;width:100%;height:100%;object-fit:cover}.hot-copy>strong{line-height:18px}.hot-copy>span{display:flex;align-items:center;gap:3px;height:16px;line-height:16px}.hot-copy em{line-height:12px}
 
 .hot-copy .price-suffix{text-decoration:none}
+
+.promo-foot{justify-content:flex-start;gap:6px;font-size:10.5px;line-height:17px}.promo-foot b{font-size:10.5px;font-weight:500;color:#b28b62;text-decoration:underline;text-underline-offset:2px}.promo-foot b::after{content:"›";display:inline-block;margin-left:4px;font-size:15px;line-height:12px;text-decoration:none}#balance-ad:focus-visible{outline:2px solid #2597da;outline-offset:2px}@media(max-width:360px){.promo-foot{font-size:9px;gap:5px}.promo-foot b{font-size:9.5px}}

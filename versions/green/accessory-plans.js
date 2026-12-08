@@ -35,4 +35,9 @@ document.addEventListener('click',event=>{
  r.accessoryPlan=key;r.productId=q.plan.id;r.qty=q.qty;r.quotedPrice=q.quote;
  save();buyDialog(false);
 },true);
+const fromHomepage=new URLSearchParams(location.search).get('entry')==='homepage';
+const statusBeforeHomepage=reviewStatusBar;
+reviewStatusBar=function(){statusBeforeHomepage();if(page==='home'&&fromHomepage)document.getElementById('back').style.visibility='visible';};
+const backBeforeHomepage=document.getElementById('back').onclick;
+document.getElementById('back').onclick=()=>{if(page==='home'&&fromHomepage){location.assign(new URL('home/starting-discount/',document.baseURI).href);return;}backBeforeHomepage();};
 render();
