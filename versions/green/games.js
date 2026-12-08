@@ -89,7 +89,7 @@ detail=function(){
   const target=content.querySelector('.review-target');
   if(game&&target&&page==='detail'&&!record.cancelled){
     target.className='review-target game-target-display';
-    target.innerHTML=`<img class="game-target-cover" src="assets/games/${game.image}.jpg" alt="${gameEscape(game.name)}"><div class="game-target-info"><span class="game-target-name">${gameEscape(game.name)}</span><div class="game-steam-row"><img class="game-steam-logo" src="assets/platforms/steam.jpg" width="16" height="16" alt="Steam"><strong class="game-current-price">¥ ${Number((game.steam/100).toFixed(2))}</strong></div></div>`;
+    target.innerHTML=`<span class="game-target-cover ${game.endingDays!=null&&game.id!=='resident'?'game-target-art-cropped':''}"><img src="assets/games/${game.image}${game.id==='resident'?'-clean':''}.jpg" alt="${gameEscape(game.name)}"></span><div class="game-target-info"><span class="game-target-name">${gameEscape(game.name)}</span><div class="game-steam-row"><img class="game-steam-logo" src="assets/platforms/steam.jpg" width="16" height="16" alt="Steam"><strong class="game-current-price">¥ ${Number((game.steam/100).toFixed(2))}</strong></div></div>`;
   }
 };
 
