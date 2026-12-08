@@ -1,16 +1,21 @@
 'use strict';
 const STORAGE='yoyo-ui-review-20261106';
-const PRODUCT={id:'tf2-key',name:'曼恩公司供应箱钥匙',game:'TF2',unit:'把',image:'assets/key.png',url:'https://steamcommunity.com/my/inventory/#440'};
+const ACCESSORY_PLANS={
+ fast:{id:'tf2-key',label:'快速方案',eta:'最快1~2小时',name:'曼恩公司供应箱钥匙',game:'TF2',unit:'把',image:'assets/key.png',url:'https://steamcommunity.com/my/inventory/#440',unitCents:1120,steamPrice:15.25},
+ saver:{id:'cs2-paris-mirage',label:'省钱方案',eta:'预计7~10天',name:'2023年巴黎锦标赛荒漠迷城纪念包',game:'CS2',unit:'件',image:'assets/paris-mirage-package.jpg',url:'https://steamcommunity.com/my/inventory/#730',unitCents:1444,steamPrice:20.25}
+};
+function accessoryPlan(record){if(record===undefined){try{record=page==='home'||page==='history'?null:current();}catch{record=null;}}return ACCESSORY_PLANS[record?.accessoryPlan]||ACCESSORY_PLANS[record?.productId==='cs2-paris-mirage'?'saver':'fast'];}
+const PRODUCT=new Proxy(ACCESSORY_PLANS.fast,{get:(_,key)=>accessoryPlan()[key]});
 const money=n=>'¥'+(n/100).toFixed(2);
 const dateLabel=n=>new Date(n).toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
-const priceFor=i=>i<20?1120:1125;
-const purchaseCost=n=>Array.from({length:n},(_,i)=>priceFor(i)).reduce((a,b)=>a+b,0);
-const estimate=(target,price)=>{const qty=Math.ceil((target-1e-8)/(price*.85));const spend=purchaseCost(qty),arrival=Math.round(qty*price*.85*100);return {qty,spend,arrival,saved:arrival-spend};};
+const priceFor=(i,record)=>accessoryPlan(record).unitCents+(i>=20?5:0);
+const purchaseCost=(n,record)=>Array.from({length:n},(_,i)=>priceFor(i,record)).reduce((a,b)=>a+b,0);
+const estimate=(target,price,record)=>{const qty=Math.ceil((target-1e-8)/(price*.85));const spend=purchaseCost(qty,record),arrival=Math.round(qty*price*.85*100);return {qty,spend,arrival,saved:arrival-spend};};
 function counts(r){const c={arrived:0,transit:0,pending:0,cancelled:0};r.items.forEach(i=>c[i.status]++);c.active=c.arrived+c.transit+c.pending;c.gap=Math.max(0,r.qty-c.active);c.ready=c.arrived>=r.qty;return c;}
 function paid(r){return r.items.reduce((sum,i)=>sum+(i.status==='cancelled'?0:i.cents),0);}
 function status(r){if(r.cancelled)return {key:'cancelled',label:'已取消'};if(r.demoCompleted)return {key:'completed',label:'已完成'};if(!r.paidAt)return {key:'draft',label:'待付款'};const c=counts(r);if(c.ready)return {key:'ready',label:'待出售'};if(c.gap)return {key:'gap',label:'需补购'};return {key:'waiting',label:'等待到货'};}
-function newRecord(target,price,id){const e=estimate(target,price);return {id,target,qty:e.qty,quotedPrice:price,createdAt:Date.now(),paidAt:null,cancelled:false,productId:PRODUCT.id,items:[],batches:[],notified:false,checkedAt:null};}
-function appendBatch(r,quantity){const batchId='B'+(r.batches.length+1);const cost=purchaseCost(quantity);r.batches.push({id:batchId,qty:quantity,cents:cost,at:Date.now()});for(let i=0;i<quantity;i++)r.items.push({id:batchId+'-'+(i+1),batchId,cents:priceFor(i),status:'pending'});r.paidAt=r.paidAt||Date.now();return cost;}
+function newRecord(target,price,id){const e=estimate(target,price,{accessoryPlan:'fast'});return {id,target,qty:e.qty,quotedPrice:price,createdAt:Date.now(),paidAt:null,cancelled:false,productId:ACCESSORY_PLANS.fast.id,items:[],batches:[],notified:false,checkedAt:null};}
+function appendBatch(r,quantity){const batchId='B'+(r.batches.length+1);const cost=purchaseCost(quantity,r);r.batches.push({id:batchId,qty:quantity,cents:cost,at:Date.now()});for(let i=0;i<quantity;i++)r.items.push({id:batchId+'-'+(i+1),batchId,cents:priceFor(i,r),status:'pending'});r.paidAt=r.paidAt||Date.now();return cost;}
 function seed(){const r=newRecord(550,15.25,'D260911001');r.createdAt=Date.now()-7200000;appendBatch(r,43);r.items.forEach((i,n)=>i.status=n<36?'arrived':n<40?'transit':'pending');r.checkedAt=Date.now();return {version:1,records:[r],notifications:[],auth:'ready',quote:'normal'};}
 let db;try{db=JSON.parse(localStorage.getItem(STORAGE));if(!db||db.version!==1||!Array.isArray(db.records))db=seed();}catch{db=seed();}
 // Dedicated preview records do not overwrite the user's existing records.
@@ -45,7 +50,7 @@ let historyCollapsed=false;
 let page='home',currentId=null,inputAmount=550,openSteps=new Set(),historyFilter='all',timer=null,toastTimer=null,returnToHistory=false,paymentSession=null;
 const content=document.getElementById('content'),footer=document.getElementById('footer'),modal=document.getElementById('modal');
 const current=()=>db.records.find(r=>r.id===currentId);
-const quotePrice=()=>db.quote==='down'?12:15.25;
+const quotePrice=record=>db.quote==='down'?(accessoryPlan(record).game==='TF2'?12:16.2):accessoryPlan(record).steamPrice;
 const isOffline=()=>db.quote==='offline';
 const authReady=()=>db.auth!=='unbound';
 const capacity=()=>db.auth==='limited'?20:96;
@@ -126,7 +131,7 @@ function buyDialog(replenish=false){
 function purchasePage(){
  const d=purchaseDraft,r=current();
  if(!d||!r||d.id!==r.id){page='detail';render();return;}
- content.innerHTML=`<section class="bulk-panel"><div class="bulk-product"><img src="${PRODUCT.image}" alt="${PRODUCT.name}"><div><h3>${PRODUCT.name}</h3><p>TF2 · 普通</p></div></div><div class="bulk-prices"><div><strong>¥11.20</strong><span>在售最低</span></div><div><strong>¥20.00</strong><span>在售最高</span></div></div><div class="bulk-quantity"><b>购买数量</b><div class="quantity-control"><button data-action="quantity-minus" aria-label="减少购买数量" ${d.qty<=d.required?'disabled':''}>−</button><span>${d.qty}</span><button data-action="quantity-plus" aria-label="增加购买数量" ${d.replenish||d.qty>=capacity()?'disabled':''}>＋</button></div><small>${capacity()} 件可购买</small></div></section><div class="bulk-options"><label><input id="purchase-max-enabled" type="checkbox" ${d.maxEnabled?'checked':''}> 设置购买最高价</label>${d.maxEnabled?`<div class="max-price-input"><span>最高单价 ¥</span><input id="purchase-max-price" type="number" min="0.01" step="0.01" inputmode="decimal" value="${d.maxPrice}" placeholder="请输入最高单价"></div>`:''}<p>${d.replenish?'仅补购本次缺口，购买后合并跟进到货。':'数量已按目标余额匹配，不少于本次所需数量。'}</p>${d.qty>d.required?'<p>您增加了购买数量，实际花费和预估到账将随之增加。</p>':''}</div>`;
+ content.innerHTML=`<section class="bulk-panel"><div class="bulk-product"><img src="${PRODUCT.image}" alt="${PRODUCT.name}"><div><h3>${PRODUCT.name}</h3><p>${PRODUCT.game} · 普通</p></div></div><div class="bulk-prices"><div><strong>${money(priceFor(0))}</strong><span>在售最低</span></div><div><strong>${money(priceFor(0)+880)}</strong><span>在售最高</span></div></div><div class="bulk-quantity"><b>购买数量</b><div class="quantity-control"><button data-action="quantity-minus" aria-label="减少购买数量" ${d.qty<=d.required?'disabled':''}>−</button><span>${d.qty}</span><button data-action="quantity-plus" aria-label="增加购买数量" ${d.replenish||d.qty>=capacity()?'disabled':''}>＋</button></div><small>${capacity()} 件可购买</small></div></section><div class="bulk-options"><label><input id="purchase-max-enabled" type="checkbox" ${d.maxEnabled?'checked':''}> 设置购买最高价</label>${d.maxEnabled?`<div class="max-price-input"><span>最高单价 ¥</span><input id="purchase-max-price" type="number" min="0.01" step="0.01" inputmode="decimal" value="${d.maxPrice}" placeholder="请输入最高单价"></div>`:''}<p>${d.replenish?'仅补购本次缺口，购买后合并跟进到货。':'数量已按目标余额匹配，不少于本次所需数量。'}</p>${d.qty>d.required?'<p>您增加了购买数量，实际花费和预估到账将随之增加。</p>':''}</div>`;
  footer.hidden=false;footer.innerHTML=`<div class="bulk-total"><span>合计 <strong>${money(purchaseCost(d.qty))}</strong></span><small>已选 ${d.qty} 件 · 下单前重新核价</small></div><button class="primary" data-action="confirm-payment">立即支付</button>`;
 }
 function paymentConditions(){
