@@ -10,3 +10,5 @@
 .balance-art{display:block;background:transparent;overflow:hidden}.balance-art>img{display:block;width:100%;height:100%;object-fit:cover}.hot-copy>strong{line-height:18px}.hot-copy>span{display:flex;align-items:center;gap:3px;height:16px;line-height:16px}.hot-copy em{line-height:12px}
 
 .hot-copy .price-suffix{text-decoration:none}
+
+.hot-copy>.balance-equation{gap:2px}.balance-equation>*{flex:none}.balance-equation img{width:12px;height:12px;object-fit:contain;mix-blend-mode:multiply}
